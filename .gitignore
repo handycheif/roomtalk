@@ -1,0 +1,9 @@
+node_modules/
+client/dist/
+server/data/store.json
+server/data/store.json.tmp
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db
