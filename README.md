@@ -1,4 +1,4 @@
-# PalRoom
+# RoomTalk
 
 A modern **Paltalk-inspired** voice, video, and group chat platform with a clean **server + client** architecture.
 
@@ -41,7 +41,7 @@ A modern **Paltalk-inspired** voice, video, and group chat platform with a clean
 ## 🏗️ Project Structure
 
 ```text
-palroom/
+roomtalk/
 ├── package.json              # Root convenience scripts
 ├── scripts/dev.js            # Starts server + client together in dev mode
 ├── server/

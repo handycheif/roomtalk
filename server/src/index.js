@@ -206,7 +206,7 @@ function requireSuperAdmin(req, res, next) {
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
-    name: 'PalRoom API',
+    name: 'RoomTalk API',
     onlineUsers: getOnlineUserCount(),
     rooms: store.data.rooms.length,
     categories: store.data.categories.length,
@@ -241,7 +241,7 @@ app.post('/api/auth/register', (req, res) => {
   if (store.data.users.some((u) => u.username.toLowerCase() === cleanUser)) {
     return res.status(409).json({ error: 'That username is already taken.' });
   }
-  const cleanEmail = String(email || `${cleanUser}@palroom.local`).trim().toLowerCase();
+  const cleanEmail = String(email || `${cleanUser}@roomtalk.local`).trim().toLowerCase();
   const user = {
     id: `u-${uuidv4()}`,
     username: cleanUser,
@@ -250,7 +250,7 @@ app.post('/api/auth/register', (req, res) => {
     passwordHash: hashPassword(password),
     role: 'member',
     avatarColor: AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)],
-    bio: 'New PalRoom member!',
+    bio: 'New RoomTalk member!',
     country: String(country || 'US').slice(0, 4).toUpperCase(),
     coins: 500, // Welcome gift balance
     diamonds: 0,
@@ -261,7 +261,7 @@ app.post('/api/auth/register', (req, res) => {
     banReason: '',
     createdAt: new Date().toISOString(),
     status: 'online',
-    statusMessage: 'Just joined PalRoom!',
+    statusMessage: 'Just joined RoomTalk!',
   };
   store.data.users.push(user);
   store.data.transactions.unshift({
@@ -496,7 +496,7 @@ app.post('/api/rooms', requireAuth, (req, res) => {
   const room = {
     id: `room-${uuidv4().slice(0, 8)}`,
     name: cleanName,
-    topic: String(topic || 'Welcome to our new PalRoom!').trim().slice(0, 180),
+    topic: String(topic || 'Welcome to our new RoomTalk!').trim().slice(0, 180),
     welcomeMessage: String(welcomeMessage || 'Be respectful and enjoy the conversation.').trim().slice(0, 240),
     categoryId: cat.id,
     rating: validRating,
@@ -1420,13 +1420,13 @@ if (fs.existsSync(CLIENT_DIST)) {
 } else {
   app.get('/', (_req, res) => {
     res.send(
-      '<h1>PalRoom Server Running</h1><p>Start the Vite client with <code>npm run dev</code> or build it with <code>npm run build</code>.</p>'
+      '<h1>RoomTalk Server Running</h1><p>Start the Vite client with <code>npm run dev</code> or build it with <code>npm run build</code>.</p>'
     );
   });
 }
 
 server.listen(PORT, () => {
-  console.log(`\n🚀 PalRoom server listening on http://localhost:${PORT}`);
+  console.log(`\n🚀 RoomTalk server listening on http://localhost:${PORT}`);
   console.log(`   Seeded categories: ${store.data.categories.length}`);
   console.log(`   Seeded rooms:      ${store.data.rooms.length}`);
   console.log(`   Seeded accounts:   superadmin / redadmin / roomhost / alex / maya / djmarco\n`);

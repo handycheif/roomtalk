@@ -33,7 +33,7 @@ export default function App() {
   const [authChecking, setAuthChecking] = useState(true);
   const [dark, setDark] = useState(() => {
     try {
-      return localStorage.getItem('palroom_theme') === 'dark';
+      return localStorage.getItem('roomtalk_theme') === 'dark';
     } catch {
       return false;
     }
@@ -83,7 +83,7 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
     try {
-      localStorage.setItem('palroom_theme', dark ? 'dark' : 'light');
+      localStorage.setItem('roomtalk_theme', dark ? 'dark' : 'light');
     } catch {
       // ignore
     }
@@ -318,7 +318,7 @@ export default function App() {
           <div className="w-10 h-10 rounded-xl bg-brand-600 mx-auto flex items-center justify-center animate-pulse">
             <Mic className="w-5 h-5" />
           </div>
-          <p className="text-sm font-semibold text-slate-300">Loading PalRoom...</p>
+          <p className="text-sm font-semibold text-slate-300">Loading RoomTalk...</p>
         </div>
       </div>
     );
@@ -351,7 +351,7 @@ export default function App() {
               <Mic className="w-4 h-4 text-emerald-300" />
             </div>
             <div className="text-left leading-tight">
-              <div className="text-sm font-extrabold tracking-tight">PalRoom</div>
+              <div className="text-sm font-extrabold tracking-tight">RoomTalk</div>
               <div className="text-[10px] text-blue-200 hidden sm:block">
                 {totalOnline} online
               </div>

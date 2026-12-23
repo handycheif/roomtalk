@@ -401,7 +401,7 @@ export default function AdminConsole({ user, onClose, onDirectoryChanged }) {
           ) : tab === 'broadcast' && isSuper ? (
             <form onSubmit={sendBroadcast} className="space-y-3 max-w-xl">
               <p className="text-sm text-slate-600 dark:text-slate-300">
-                Send a live banner announcement to every online user across all PalRoom rooms.
+                Send a live banner announcement to every online user across all RoomTalk rooms.
               </p>
               <textarea
                 required

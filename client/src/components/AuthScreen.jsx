@@ -103,7 +103,7 @@ export default function AuthScreen({ onAuthenticated }) {
                 <Mic className="w-6 h-6 text-emerald-300" />
               </div>
               <div>
-                <h1 className="text-2xl font-extrabold tracking-tight">PalRoom</h1>
+                <h1 className="text-2xl font-extrabold tracking-tight">RoomTalk</h1>
                 <p className="text-xs text-blue-200 font-medium tracking-wide uppercase">
                   Live Voice • Video • Group Chat
                 </p>
@@ -260,7 +260,7 @@ export default function AuthScreen({ onAuthenticated }) {
                 {loading
                   ? 'Signing in...'
                   : mode === 'login'
-                    ? 'Enter PalRoom'
+                    ? 'Enter RoomTalk'
                     : 'Create Account & Get 500 Free Coins'}
               </button>
             </form>

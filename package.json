@@ -1,8 +1,8 @@
 {
-  "name": "palroom",
+  "name": "roomtalk",
   "version": "1.0.0",
   "private": true,
-  "description": "PalRoom — A modern Paltalk-inspired voice, video, and text chat platform with G/R/A categorized rooms, role hierarchy (Super Admin, Red Admin, Room Admin), emojis, and virtual gifts.",
+  "description": "RoomTalk — A modern Paltalk-inspired voice, video, and text chat platform with G/R/A categorized rooms, role hierarchy (Super Admin, Red Admin, Room Admin), emojis, and virtual gifts.",
   "scripts": {
     "install:all": "npm install --prefix server && npm install --prefix client",
     "dev": "node scripts/dev.js",

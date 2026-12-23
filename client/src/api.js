@@ -1,4 +1,4 @@
-const TOKEN_KEY = 'palroom_token';
+const TOKEN_KEY = 'roomtalk_token';
 
 export function getToken() {
   try {
